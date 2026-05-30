@@ -12,43 +12,49 @@
   --bg: #0a0b0d;
   --bg2: #111318;
   --bg3: #181c23;
-  --border: rgba(255,255,255,0.07);
-  --border2: rgba(255,255,255,0.12);
-  --text: #f0f0ee;
-  --text2: #8a8f9e;
-  --text3: #555a68;
+  --border: rgba(255,255,255,0.10);
+  --border2: rgba(255,255,255,0.18);
+  --text: #f2f2f0;
+  --text2: #d0d4e0;
+  --text3: #a8aebb;
   --teal: #1D9E75;
-  --teal-lo: rgba(29,158,117,0.12);
-  --teal-hi: #5DCAA5;
-  --amber: #BA7517;
-  --amber-lo: rgba(186,117,23,0.12);
-  --red: #E24B4A;
-  --red-lo: rgba(226,75,74,0.12);
-  --purple: #7F77DD;
-  --purple-lo: rgba(127,119,221,0.12);
+  --teal-lo: rgba(29,158,117,0.15);
+  --teal-hi: #6ddbb5;
+  --amber: #f0a030;
+  --amber-lo: rgba(240,160,48,0.14);
+  --red: #f05555;
+  --red-lo: rgba(240,85,85,0.13);
+  --purple: #9b94f0;
+  --purple-lo: rgba(155,148,240,0.13);
   --font-main: 'Syne', sans-serif;
   --font-mono: 'DM Mono', monospace;
   --r: 6px;
   --r2: 10px;
+  --bar-count: #d4f5e8;
+  --kpi-teal-border: rgba(29,158,117,0.30);
+  --kpi-amber-border: rgba(240,160,48,0.30);
 }
 [data-theme="light"] {
   --bg: #f4f2ee;
   --bg2: #ffffff;
   --bg3: #eceae5;
-  --border: rgba(0,0,0,0.08);
-  --border2: rgba(0,0,0,0.14);
-  --text: #1a1c22;
-  --text2: #5c6070;
-  --text3: #9ea3b0;
-  --teal: #0F6E56;
-  --teal-lo: rgba(15,110,86,0.08);
-  --teal-hi: #1D9E75;
-  --amber: #854F0B;
-  --amber-lo: rgba(133,79,11,0.08);
-  --red: #A32D2D;
-  --red-lo: rgba(163,45,45,0.08);
-  --purple: #534AB7;
-  --purple-lo: rgba(83,74,183,0.08);
+  --border: rgba(0,0,0,0.10);
+  --border2: rgba(0,0,0,0.18);
+  --text: #111318;
+  --text2: #3e4255;
+  --text3: #4d5465;
+  --teal: #0b5c47;
+  --teal-lo: rgba(11,92,71,0.10);
+  --teal-hi: #096b50;
+  --amber: #7a3e00;
+  --amber-lo: rgba(122,62,0,0.10);
+  --red: #851a1a;
+  --red-lo: rgba(133,26,26,0.09);
+  --purple: #352e95;
+  --purple-lo: rgba(53,46,149,0.09);
+  --bar-count: #052e1a;
+  --kpi-teal-border: rgba(11,92,71,0.25);
+  --kpi-amber-border: rgba(122,62,0,0.25);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-height:100vh;font-size:13px;transition:background 0.2s,color 0.2s}
@@ -87,7 +93,7 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
 /* SECTION LABEL */
 .sec{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .sec-line{height:1px;flex:1;background:var(--border)}
-.sec-lbl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap}
+.sec-lbl{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
 
 /* ALERT STRIP */
 .alert-strip{display:flex;flex-direction:column;gap:5px}
@@ -102,7 +108,7 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
 .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stat{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;transition:border-color 0.15s}
 .stat:hover{border-color:var(--border2)}
-.stat-lbl{font-size:10px;color:var(--text3);margin-bottom:6px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.04em}
+.stat-lbl{font-size:11px;color:var(--text3);margin-bottom:6px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.04em}
 .stat-val{font-size:24px;font-weight:700;color:var(--text);line-height:1;letter-spacing:-0.5px}
 .stat-delta{font-size:11px;margin-top:5px;display:flex;align-items:center;gap:3px}
 .up{color:var(--teal-hi)}.dn{color:var(--red)}.nt{color:var(--text3)}
@@ -112,9 +118,9 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
 /* GRID LAYOUTS */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.grid-65{display:grid;grid-template-columns:1.8fr 1fr;gap:12px}
+.grid-65{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .panel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:16px}
-.panel-title{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;font-family:var(--font-mono)}
+.panel-title{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;font-family:var(--font-mono)}
 
 /* CAMERA GRID */
 .cam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -149,12 +155,12 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
 
 /* FUNNEL */
 .funnel-stage{display:flex;align-items:center;gap:8px;margin-bottom:3px}
-.f-label{font-size:10px;color:var(--text2);width:76px;text-align:right;flex-shrink:0;font-family:var(--font-mono)}
+.f-label{font-size:11px;color:var(--text2);width:78px;text-align:right;flex-shrink:0;font-family:var(--font-mono)}
 .f-track{flex:1;background:var(--bg3);border-radius:3px;height:18px;overflow:hidden}
 .f-bar{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;transition:width 0.6s ease}
 .f-bar span{font-size:10px;font-weight:500}
 .f-pct{font-size:10px;width:38px;flex-shrink:0;font-family:var(--font-mono)}
-.f-drop{font-size:9px;color:var(--text3);padding-left:84px;margin-bottom:3px;font-family:var(--font-mono)}
+.f-drop{font-size:10px;color:var(--text3);padding-left:86px;margin-bottom:3px;font-family:var(--font-mono)}
 .f-drop.warn{color:var(--red);font-weight:500}
 
 /* MINI CHART */
@@ -363,64 +369,96 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
     <div class="grid-65">
       <div class="panel">
         <div class="panel-title">Corridor → purchase · today vs 7d avg</div>
+        <!-- Primary KPI row -->
+        <div style="display:flex;gap:6px;margin-bottom:12px">
+          <div style="flex:1;background:var(--teal-lo);border:0.5px solid var(--kpi-teal-border);border-radius:var(--r);padding:7px 10px;text-align:center">
+            <div style="font-size:9px;color:var(--teal-hi);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em">Capture Rate</div>
+            <div style="font-size:20px;font-weight:700;color:var(--teal-hi);letter-spacing:-0.5px;line-height:1.2">5.8%</div>
+            <div style="font-size:9px;color:var(--text3)">vs 5.1% 7d avg</div>
+          </div>
+          <div style="flex:1;background:var(--amber-lo);border:0.5px solid var(--kpi-amber-border);border-radius:var(--r);padding:7px 10px;text-align:center">
+            <div style="font-size:9px;color:var(--amber);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em">Bounce Rate</div>
+            <div style="font-size:20px;font-weight:700;color:var(--amber);letter-spacing:-0.5px;line-height:1.2">4.0%</div>
+            <div style="font-size:9px;color:var(--text3)">entered → left floor</div>
+          </div>
+          <div style="flex:1;background:var(--teal-lo);border:0.5px solid var(--kpi-teal-border);border-radius:var(--r);padding:7px 10px;text-align:center">
+            <div style="font-size:9px;color:var(--teal-hi);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em">Conversion</div>
+            <div style="font-size:20px;font-weight:700;color:var(--teal-hi);letter-spacing:-0.5px;line-height:1.2">11.4%</div>
+            <div style="font-size:9px;color:var(--text3)">entered → purchased</div>
+          </div>
+        </div>
         <div class="funnel-stage">
           <div class="f-label">Corridor</div>
           <div class="f-track"><div class="f-bar" style="width:100%;background:#444441"><span style="color:#f0f0ee">8,400</span></div></div>
-          <div class="f-pct nt">—</div>
         </div>
         <div class="f-drop">↓ 5.8% capture</div>
         <div class="funnel-stage">
           <div class="f-label">Entered</div>
           <div class="f-track"><div class="f-bar" style="width:56%;background:#1D9E75"><span style="color:#E1F5EE">490</span></div></div>
-          <div class="f-pct" style="color:var(--teal-hi)">5.8%</div>
         </div>
         <div class="f-drop">↓ 4% bounce</div>
         <div class="funnel-stage">
           <div class="f-label">Floor</div>
           <div class="f-track"><div class="f-bar" style="width:40%;background:#0F6E56"><span style="color:#9FE1CB">304</span></div></div>
-          <div class="f-pct" style="color:var(--teal-hi)">62%</div>
         </div>
-        <div class="f-drop warn">↓ bottleneck — 24% reach fitting rm ⚠</div>
+        <div class="f-drop">↓ fitting room</div>
         <div class="funnel-stage">
           <div class="f-label">Fitting rm</div>
           <div class="f-track"><div class="f-bar" style="width:20%;background:#BA7517"><span style="color:#fff">73</span></div></div>
-          <div class="f-pct dn">24%</div>
         </div>
         <div class="f-drop">↓ billing</div>
         <div class="funnel-stage">
           <div class="f-label">Billing</div>
           <div class="f-track"><div class="f-bar" style="width:16%;background:#854F0B"><span style="color:#fff">65</span></div></div>
-          <div class="f-pct" style="color:var(--amber)">89%</div>
         </div>
         <div class="f-drop dn">↓ 9 abandoned queue</div>
         <div class="funnel-stage">
           <div class="f-label">Purchased</div>
           <div class="f-track"><div class="f-bar" style="width:13%;background:#085041"><span style="color:#5DCAA5">56</span></div></div>
-          <div class="f-pct up">83%</div>
         </div>
       </div>
-      <div class="panel">
-        <div class="panel-title">Hourly traffic + capture rate</div>
-        <div class="bar-chart">
-          <div class="bc" style="height:28%;background:#1D9E75;opacity:0.3"></div>
-          <div class="bc" style="height:36%;background:#1D9E75;opacity:0.4"></div>
-          <div class="bc" style="height:50%;background:#1D9E75;opacity:0.55"></div>
-          <div class="bc" style="height:46%;background:#1D9E75;opacity:0.55"></div>
-          <div class="bc" style="height:68%;background:#1D9E75;opacity:0.7"></div>
-          <div class="bc" style="height:84%;background:#1D9E75;opacity:0.85"></div>
-          <div class="bc peak" style="height:100%;background:#1D9E75"></div>
-          <div class="bc" style="height:78%;background:#1D9E75;opacity:0.8"></div>
-          <div class="bc" style="height:58%;background:#1D9E75;opacity:0.6"></div>
-          <div class="bc" style="height:36%;background:#1D9E75;opacity:0.4"></div>
-        </div>
-        <div class="chart-labels">
-          <span class="chart-lbl">10am</span><span class="chart-lbl">12</span><span class="chart-lbl">2pm</span><span class="chart-lbl">4pm</span><span class="chart-lbl" style="color:var(--teal-hi)">6▲</span><span class="chart-lbl">8pm</span>
-        </div>
-        <div style="margin-top:14px">
-          <div class="panel-title">Store type fingerprint</div>
-          <div style="padding:8px 10px;background:var(--bg3);border-radius:var(--r);border-left:2px solid var(--amber)">
-            <div style="font-size:10px;font-weight:600;color:var(--amber);font-family:var(--font-mono)">BROWSER STORE</div>
-            <div style="font-size:10px;color:var(--text2);margin-top:3px;line-height:1.5">People enter but don't reach the fitting room. Floor engagement problem — not closing.</div>
+      <div class="panel" style="display:flex;flex-direction:column;">
+        <div class="panel-title">Hourly traffic · capture rate per hour</div>
+        <!-- Stretch wrapper: fills all remaining panel height -->
+        <div style="flex:1;position:relative;min-height:80px;">
+          <!-- Bars with passerby count inside — opacity on bg rgba so text stays fully opaque -->
+          <div style="position:absolute;top:0;left:0;right:0;bottom:42px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-items:flex-end;">
+            <div style="height:28%;background:rgba(29,158,117,0.35);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">336</span></div>
+            <div style="height:36%;background:rgba(29,158,117,0.45);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">432</span></div>
+            <div style="height:50%;background:rgba(29,158,117,0.55);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">600</span></div>
+            <div style="height:46%;background:rgba(29,158,117,0.55);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">552</span></div>
+            <div style="height:68%;background:rgba(29,158,117,0.70);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">816</span></div>
+            <div style="height:84%;background:rgba(29,158,117,0.85);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">1,008</span></div>
+            <div style="height:100%;background:#1D9E75;border-radius:2px 2px 0 0;outline:1.5px solid var(--teal-hi);outline-offset:1px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:10px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:4px">1,200</span></div>
+            <div style="height:78%;background:rgba(29,158,117,0.80);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">936</span></div>
+            <div style="height:58%;background:rgba(29,158,117,0.60);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">696</span></div>
+            <div style="height:36%;background:rgba(29,158,117,0.45);border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><span style="font-size:9px;color:var(--bar-count);font-family:var(--font-mono);font-weight:700;padding-top:3px">432</span></div>
+          </div>
+          <!-- Capture rate labels -->
+          <div style="position:absolute;bottom:20px;left:0;right:0;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;">
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">3.8%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">4.2%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">4.9%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">4.7%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">5.4%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">6.1%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:700">7.8%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">6.9%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">5.8%</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:600">4.2%</div>
+          </div>
+          <!-- Hour labels -->
+          <div style="position:absolute;bottom:2px;left:0;right:0;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;">
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">10</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">11</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">12</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">1pm</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">2pm</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">3pm</div>
+            <div style="text-align:center;font-size:10px;color:var(--teal-hi);font-family:var(--font-mono);font-weight:700">4pm</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">5pm</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">6pm</div>
+            <div style="text-align:center;font-size:10px;color:var(--text2);font-family:var(--font-mono);font-weight:500">7pm</div>
           </div>
         </div>
       </div>
@@ -429,7 +467,7 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
 
   <!-- ZONES + VM -->
   <div id="sec-zones">
-    <div class="sec"><span class="sec-lbl">Zone performance · VM effectiveness</span><div class="sec-line"></div></div>
+    <div class="sec"><span class="sec-lbl">Zone performance · Visual Merchandise effectiveness</span><div class="sec-line"></div></div>
     <div class="grid-2">
       <div class="panel">
         <div class="panel-title">Store floor plan — zone engagement · Ground floor</div>
@@ -564,7 +602,7 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
         <div class="panel">
-          <div class="panel-title">VM change impact — window display · 14 May</div>
+          <div class="panel-title">Visual Merchandise impact — window display · 14 May</div>
           <div class="campaign-metric">
             <div class="cmp-box"><div class="cmp-lbl">Before</div><div class="cmp-val">4.2%</div><div style="font-size:9px;color:var(--text3)">capture</div></div>
             <div class="cmp-arrow">+1.9pp →</div>
@@ -573,30 +611,25 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-hei
         </div>
         <div class="panel" style="flex:1">
           <div class="panel-title">Zone vs sales rank — mismatches</div>
-          <div style="display:flex;gap:8px">
+          <div style="display:flex;gap:10px">
             <div style="flex:1">
-              <div style="font-size:9px;color:var(--text3);margin-bottom:5px;text-align:center;font-family:var(--font-mono)">Engagement</div>
-              <div style="display:flex;flex-direction:column;gap:3px;font-size:10px">
-                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#1 Levi's</div>
-                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#2 US Polo Assn.</div>
-                <div style="padding:3px 7px;background:var(--red-lo);border-radius:3px;color:var(--red)">#9 Arrow</div>
+              <div style="font-size:10px;font-weight:600;color:var(--text2);margin-bottom:7px;text-align:center;font-family:var(--font-mono);letter-spacing:0.03em">Engagement rank</div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="padding:6px 10px;background:var(--teal-lo);border-radius:4px;color:var(--teal-hi);font-size:12px;font-weight:600">#1 Levi's</div>
+                <div style="padding:6px 10px;background:var(--teal-lo);border-radius:4px;color:var(--teal-hi);font-size:12px;font-weight:600">#2 US Polo Assn.</div>
+                <div style="padding:6px 10px;background:var(--red-lo);border-radius:4px;color:var(--red);font-size:12px;font-weight:600">#9 Arrow</div>
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;justify-content:space-around;padding:16px 0 0;font-size:11px;font-family:var(--font-mono)">
-              <span style="color:var(--teal-hi)">→</span>
-              <span style="color:var(--teal-hi)">→</span>
-              <span style="color:var(--red)">↑↑⚠</span>
-            </div>
             <div style="flex:1">
-              <div style="font-size:9px;color:var(--text3);margin-bottom:5px;text-align:center;font-family:var(--font-mono)">Sales rank</div>
-              <div style="display:flex;flex-direction:column;gap:3px;font-size:10px">
-                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#1 Levi's</div>
-                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#2 US Polo Assn.</div>
-                <div style="padding:3px 7px;background:rgba(100,153,34,0.15);border-radius:3px;color:#639922">#1 Arrow</div>
+              <div style="font-size:10px;font-weight:600;color:var(--text2);margin-bottom:7px;text-align:center;font-family:var(--font-mono);letter-spacing:0.03em">Sales rank</div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="padding:6px 10px;background:var(--red-lo);border-radius:4px;color:var(--red);font-size:12px;font-weight:700">#1 Arrow ⚠</div>
+                <div style="padding:6px 10px;background:var(--teal-lo);border-radius:4px;color:var(--teal-hi);font-size:12px;font-weight:600">#2 Levi's</div>
+                <div style="padding:6px 10px;background:var(--teal-lo);border-radius:4px;color:var(--teal-hi);font-size:12px;font-weight:600">#3 US Polo Assn.</div>
               </div>
             </div>
           </div>
-          <div style="margin-top:8px;font-size:10px;color:var(--text3);line-height:1.5;padding:6px 8px;background:var(--bg3);border-radius:var(--r)">Arrow is back-wall dead zone (4% engagement) but ranks #1 in sales. Move to front aisle — estimated 30%+ revenue uplift.</div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text2);line-height:1.6;padding:8px 10px;background:var(--bg3);border-radius:var(--r)">Arrow is the back-wall dead zone (4% engagement, rank #9) yet drives the highest sales (#1). Relocating to the front aisle could yield an estimated 30%+ revenue uplift.</div>
         </div>
       </div>
     </div>
