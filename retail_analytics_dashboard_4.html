@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Intelligence — iBUS Networks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #0a0b0d;
+  --bg2: #111318;
+  --bg3: #181c23;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0ee;
+  --text2: #8a8f9e;
+  --text3: #555a68;
+  --teal: #1D9E75;
+  --teal-lo: rgba(29,158,117,0.12);
+  --teal-hi: #5DCAA5;
+  --amber: #BA7517;
+  --amber-lo: rgba(186,117,23,0.12);
+  --red: #E24B4A;
+  --red-lo: rgba(226,75,74,0.12);
+  --purple: #7F77DD;
+  --purple-lo: rgba(127,119,221,0.12);
+  --font-main: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --r: 6px;
+  --r2: 10px;
+}
+[data-theme="light"] {
+  --bg: #f4f2ee;
+  --bg2: #ffffff;
+  --bg3: #eceae5;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1a1c22;
+  --text2: #5c6070;
+  --text3: #9ea3b0;
+  --teal: #0F6E56;
+  --teal-lo: rgba(15,110,86,0.08);
+  --teal-hi: #1D9E75;
+  --amber: #854F0B;
+  --amber-lo: rgba(133,79,11,0.08);
+  --red: #A32D2D;
+  --red-lo: rgba(163,45,45,0.08);
+  --purple: #534AB7;
+  --purple-lo: rgba(83,74,183,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-main);background:var(--bg);color:var(--text);min-height:100vh;font-size:13px;transition:background 0.2s,color 0.2s}
+
+/* LAYOUT */
+.shell{display:grid;grid-template-columns:52px 1fr;grid-template-rows:52px 1fr;height:100vh;overflow:hidden}
+.sidebar{grid-row:1/3;background:var(--bg2);border-right:0.5px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px}
+.topbar{background:var(--bg2);border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
+.main{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+
+/* SIDEBAR */
+.sb-logo{width:32px;height:32px;background:var(--teal);border-radius:var(--r);display:flex;align-items:center;justify-content:center;margin-bottom:8px;flex-shrink:0}
+.sb-logo span{font-weight:700;font-size:11px;color:#fff;letter-spacing:0.5px}
+.sb-btn{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);transition:background 0.15s,color 0.15s;border:none;background:transparent}
+.sb-btn:hover{background:var(--bg3);color:var(--text2)}
+.sb-btn.active{background:var(--teal-lo);color:var(--teal-hi)}
+.sb-divider{width:24px;height:0.5px;background:var(--border);margin:4px 0}
+
+/* TOPBAR */
+.store-select{display:flex;align-items:center;gap:8px}
+.store-name{font-size:13px;font-weight:600;color:var(--text);letter-spacing:-0.2px}
+.store-sub{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.live-pill{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:500;color:var(--teal-hi);background:var(--teal-lo);padding:3px 8px;border-radius:20px;font-family:var(--font-mono)}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--teal-hi);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.tb-right{display:flex;align-items:center;gap:8px}
+.date-grp{display:flex;gap:2px}
+.date-btn{font-size:11px;padding:4px 10px;border:0.5px solid var(--border);border-radius:var(--r);color:var(--text2);cursor:pointer;background:transparent;font-family:var(--font-main);transition:all 0.15s}
+.date-btn:hover{border-color:var(--border2);color:var(--text)}
+.date-btn.sel{background:var(--bg3);color:var(--text);border-color:var(--border2)}
+.theme-btn{width:32px;height:32px;border-radius:var(--r);border:0.5px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.theme-btn:hover{background:var(--bg3);color:var(--text)}
+.export-btn{font-size:11px;padding:5px 12px;border-radius:var(--r);border:none;background:var(--teal);color:#fff;cursor:pointer;font-family:var(--font-main);font-weight:500;display:flex;align-items:center;gap:5px;transition:opacity 0.15s}
+.export-btn:hover{opacity:0.85}
+
+/* SECTION LABEL */
+.sec{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sec-line{height:1px;flex:1;background:var(--border)}
+.sec-lbl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap}
+
+/* ALERT STRIP */
+.alert-strip{display:flex;flex-direction:column;gap:5px}
+.alert{padding:8px 12px;border-radius:var(--r);font-size:11px;display:flex;align-items:center;gap:8px;border:0.5px solid}
+.a-red{background:var(--red-lo);border-color:rgba(226,75,74,0.25);color:var(--red)}
+.a-amber{background:var(--amber-lo);border-color:rgba(186,117,23,0.25);color:var(--amber)}
+.a-blue{background:var(--purple-lo);border-color:rgba(127,119,221,0.25);color:var(--purple)}
+.alert i{font-size:14px;flex-shrink:0}
+.alert-time{margin-left:auto;font-size:10px;opacity:0.6;font-family:var(--font-mono)}
+
+/* STAT CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;transition:border-color 0.15s}
+.stat:hover{border-color:var(--border2)}
+.stat-lbl{font-size:10px;color:var(--text3);margin-bottom:6px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.04em}
+.stat-val{font-size:24px;font-weight:700;color:var(--text);line-height:1;letter-spacing:-0.5px}
+.stat-delta{font-size:11px;margin-top:5px;display:flex;align-items:center;gap:3px}
+.up{color:var(--teal-hi)}.dn{color:var(--red)}.nt{color:var(--text3)}
+.stat-red{border-color:rgba(226,75,74,0.4);background:var(--red-lo)}
+.stat-red .stat-val{color:var(--red)}
+
+/* GRID LAYOUTS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid-65{display:grid;grid-template-columns:1.8fr 1fr;gap:12px}
+.panel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:16px}
+.panel-title{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;font-family:var(--font-mono)}
+
+/* CAMERA GRID */
+.cam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cam-tile{background:#0d0f12;border:0.5px solid var(--border);border-radius:var(--r);aspect-ratio:16/9;position:relative;overflow:hidden;cursor:pointer;transition:border-color 0.15s}
+.cam-tile:hover{border-color:var(--border2)}
+[data-theme="light"] .cam-tile{background:#1a1c22}
+.cam-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,0.015) 3px,rgba(255,255,255,0.015) 4px)}
+.cam-persons{position:absolute;inset:0}
+.person{position:absolute;bottom:15%;display:flex;flex-direction:column;align-items:center}
+.person-body{background:rgba(255,255,255,0.12);border-radius:3px 3px 2px 2px}
+.bbox{position:absolute;border:1.5px solid;border-radius:2px}
+.bbox-teal{border-color:#5DCAA5}
+.bbox-amber{border-color:#EF9F27}
+.cam-top{position:absolute;top:6px;left:6px;right:6px;display:flex;justify-content:space-between;align-items:center}
+.cam-name{font-size:9px;color:rgba(255,255,255,0.75);background:rgba(0,0,0,0.6);padding:2px 6px;border-radius:3px;font-family:var(--font-mono)}
+.cam-live-badge{font-size:9px;color:#5DCAA5;background:rgba(0,0,0,0.6);padding:2px 6px;border-radius:3px;font-family:var(--font-mono);display:flex;align-items:center;gap:3px}
+.cam-bottom{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.65);padding:5px 8px;display:flex;justify-content:space-between}
+.cam-stat{font-size:9px;color:rgba(255,255,255,0.7);font-family:var(--font-mono)}
+.cam-stat span{color:#5DCAA5;font-weight:500}
+.cam-stat .warn{color:#EF9F27}
+.cam-stat .danger{color:#E24B4A}
+.cam-offline{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:4px}
+.cam-offline i{font-size:18px;color:rgba(255,255,255,0.15)}
+.cam-offline span{font-size:9px;color:rgba(255,255,255,0.15);font-family:var(--font-mono)}
+.cam-add{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:4px;border:0.5px dashed var(--border)}
+.cam-add i{font-size:18px;color:var(--text3)}
+.cam-add span{font-size:9px;color:var(--text3);font-family:var(--font-mono)}
+.cam-health{display:flex;gap:12px;margin-top:6px}
+.cam-h-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text3);font-family:var(--font-mono)}
+.dot-on{width:5px;height:5px;border-radius:50%;background:var(--teal-hi)}
+.dot-off{width:5px;height:5px;border-radius:50%;background:var(--red)}
+
+/* FUNNEL */
+.funnel-stage{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.f-label{font-size:10px;color:var(--text2);width:76px;text-align:right;flex-shrink:0;font-family:var(--font-mono)}
+.f-track{flex:1;background:var(--bg3);border-radius:3px;height:18px;overflow:hidden}
+.f-bar{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;transition:width 0.6s ease}
+.f-bar span{font-size:10px;font-weight:500}
+.f-pct{font-size:10px;width:38px;flex-shrink:0;font-family:var(--font-mono)}
+.f-drop{font-size:9px;color:var(--text3);padding-left:84px;margin-bottom:3px;font-family:var(--font-mono)}
+.f-drop.warn{color:var(--red);font-weight:500}
+
+/* MINI CHART */
+.bar-chart{display:flex;align-items:flex-end;gap:3px;height:64px}
+.bc{flex:1;border-radius:2px 2px 0 0;min-width:0;transition:opacity 0.15s}
+.bc:hover{opacity:0.8}
+.bc.peak{outline:1.5px solid var(--teal);outline-offset:1px}
+.chart-labels{display:flex;justify-content:space-between;margin-top:3px}
+.chart-lbl{font-size:9px;color:var(--text3);font-family:var(--font-mono)}
+
+/* HEATMAP */
+.hmap{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:3px;height:100px}
+.hz{border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:600;cursor:pointer;transition:opacity 0.15s}
+.hz:hover{opacity:0.8}
+.hz-hi{background:#0F6E56;color:#9FE1CB}
+.hz-md{background:#1D9E75;color:#E1F5EE}
+.hz-lo{background:rgba(29,158,117,0.2);color:var(--teal-hi)}
+.hz-dead{background:var(--bg3);color:var(--text3);border:0.5px dashed var(--border2)}
+.hz-fit{background:var(--purple-lo);color:var(--purple);border:0.5px solid rgba(127,119,221,0.25)}
+.hz-bill{background:var(--amber-lo);color:var(--amber);border:0.5px solid rgba(186,117,23,0.25)}
+
+/* CAMPAIGN */
+.campaign-metric{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.cmp-box{flex:1;background:var(--bg3);border-radius:var(--r);padding:8px 10px;text-align:center}
+.cmp-lbl{font-size:9px;color:var(--text3);font-family:var(--font-mono)}
+.cmp-val{font-size:16px;font-weight:700;color:var(--text)}
+.cmp-arrow{font-size:11px;font-weight:600;color:var(--teal-hi);flex-shrink:0;font-family:var(--font-mono)}
+.campaign-insight{padding:8px 10px;background:var(--amber-lo);border:0.5px solid rgba(186,117,23,0.25);border-radius:var(--r);font-size:11px;color:var(--amber);line-height:1.5}
+
+/* LOYALTY */
+.freq-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.freq-label{font-size:10px;color:var(--text2);width:64px;flex-shrink:0;font-family:var(--font-mono)}
+.freq-track{flex:1;background:var(--bg3);border-radius:3px;height:10px;overflow:hidden}
+.freq-fill{height:100%;border-radius:3px}
+.freq-val{font-size:10px;color:var(--text2);width:28px;text-align:right;flex-family:var(--font-mono)}
+
+/* DEMO BAR */
+.demo-bar{display:flex;height:22px;border-radius:3px;overflow:hidden;margin-bottom:8px}
+.demo-seg{display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600}
+.atv-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.atv-lbl{font-size:10px;color:var(--text2);width:52px;flex-shrink:0;font-family:var(--font-mono)}
+.atv-track{flex:1;background:var(--bg3);border-radius:3px;height:10px;overflow:hidden}
+.atv-fill{height:100%;border-radius:3px}
+.atv-val{font-size:10px;color:var(--text2);width:40px;text-align:right;font-family:var(--font-mono)}
+
+/* A/B TEST */
+.ab-card{background:var(--bg3);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.ab-name{font-size:11px;font-weight:600;color:var(--text);margin-bottom:6px}
+.ab-meta{font-size:10px;color:var(--text3);margin-bottom:8px;font-family:var(--font-mono)}
+.ab-cols{display:flex;gap:6px;align-items:center}
+.ab-box{flex:1;background:var(--bg2);border-radius:var(--r);padding:6px 8px;text-align:center;border:0.5px solid var(--border)}
+.ab-box-label{font-size:9px;color:var(--text3);font-family:var(--font-mono)}
+.ab-box-val{font-size:16px;font-weight:700;color:var(--text)}
+.ab-delta{font-size:11px;font-weight:600;font-family:var(--font-mono);color:var(--teal-hi)}
+.confidence-pill{display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:2px 7px;border-radius:20px;font-family:var(--font-mono);font-weight:500;margin-left:auto}
+.conf-collecting{background:var(--amber-lo);color:var(--amber)}
+.conf-prelim{background:var(--purple-lo);color:var(--purple)}
+.conf-sig{background:var(--teal-lo);color:var(--teal-hi)}
+
+/* BOTTOM STAT */
+.lapsed-card{background:var(--red-lo);border:0.5px solid rgba(226,75,74,0.2);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+.lapsed-label{font-size:10px;color:var(--text2)}
+.lapsed-val{font-size:18px;font-weight:700;color:var(--red)}
+
+/* SCROLLBAR */
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-track{background:transparent}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* VIDEO SIMULATION */
+.cam-video-bg{position:absolute;inset:-8%;background-size:cover;background-position:center;animation:video-pan 5s ease-in-out infinite,cam-flicker 9s infinite;will-change:transform}
+@keyframes video-pan{0%{transform:scale(1.09) translate(-1%,-1%)}25%{transform:scale(1.06) translate(1%,-0.5%)}50%{transform:scale(1.07) translate(0.5%,1%)}75%{transform:scale(1.08) translate(-0.5%,0.5%)}100%{transform:scale(1.09) translate(-1%,-1%)}}
+@keyframes cam-flicker{0%,100%{opacity:1}94%{opacity:1}95%{opacity:0.94}96%{opacity:1}97%{opacity:0.97}98%{opacity:1}}
+@keyframes scanline-scroll{0%{background-position:0 0}100%{background-position:0 4px}}
+.cam-scanlines{animation:scanline-scroll 0.08s linear infinite}
+
+/* SIDEBAR ACTIVE SECTION */
+.sb-btn.section-active{background:var(--teal-lo);color:var(--teal-hi)}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo"><span>iB</span></div>
+  <button class="sb-btn active" title="Overview" data-section="sec-kpis"><i class="ti ti-layout-dashboard" style="font-size:16px"></i></button>
+  <button class="sb-btn" title="Funnel" data-section="sec-funnel"><i class="ti ti-filter" style="font-size:16px"></i></button>
+  <button class="sb-btn" title="Zones" data-section="sec-zones"><i class="ti ti-map" style="font-size:16px"></i></button>
+  <button class="sb-btn" title="Campaigns" data-section="sec-campaigns"><i class="ti ti-speakerphone" style="font-size:16px"></i></button>
+  <button class="sb-btn" title="Visitors" data-section="sec-visitors"><i class="ti ti-users" style="font-size:16px"></i></button>
+  <div class="sb-divider"></div>
+  <button class="sb-btn" title="Cameras" data-section="sec-cameras"><i class="ti ti-video" style="font-size:16px"></i></button>
+  <button class="sb-btn" title="Security" data-section="sec-cameras"><i class="ti ti-shield" style="font-size:16px"></i></button>
+  <div class="sb-divider"></div>
+  <button class="sb-btn" title="Reports" style="margin-top:auto" data-section="sec-kpis"><i class="ti ti-file-analytics" style="font-size:16px"></i></button>
+  <button class="sb-btn" title="Settings"><i class="ti ti-settings" style="font-size:16px"></i></button>
+</nav>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="store-select">
+    <div>
+      <div class="store-name">Phoenix Mall · Whitefield</div>
+      <div class="store-sub">Store ID: BLR-WF-04 · Fashion</div>
+    </div>
+    <div class="live-pill"><div class="live-dot"></div>LIVE</div>
+  </div>
+  <div class="tb-right">
+    <div class="date-grp">
+      <button class="date-btn sel" onclick="selectDate(this)">Today</button>
+      <button class="date-btn" onclick="selectDate(this)">7d</button>
+      <button class="date-btn" onclick="selectDate(this)">30d</button>
+      <button class="date-btn" onclick="selectDate(this)">Custom</button>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+      <i class="ti ti-sun" id="theme-icon" style="font-size:15px"></i>
+    </button>
+    <button class="export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ALERTS -->
+  <div class="alert-strip">
+    <div class="alert a-red"><i class="ti ti-alert-circle"></i> Billing queue at 9 — open second counter now <span class="alert-time">14:32</span></div>
+    <div class="alert a-amber"><i class="ti ti-info-circle"></i> Capture rate 22% below 7-day avg this hour <span class="alert-time">14:18</span></div>
+    <div class="alert a-blue"><i class="ti ti-speakerphone"></i> Diwali campaign active — measuring lift vs baseline <span class="alert-time">Since 10:00</span></div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div id="sec-kpis">
+    <div class="sec"><span class="sec-lbl">Live KPIs</span><div class="sec-line"></div></div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-lbl">In store now</div>
+        <div class="stat-val">47</div>
+        <div class="stat-delta nt">of 80 capacity</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Capture rate</div>
+        <div class="stat-val">5.8%</div>
+        <div class="stat-delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> vs 5.1% 7d avg</div>
+      </div>
+      <div class="stat stat-red">
+        <div class="stat-lbl">Billing queue</div>
+        <div class="stat-val">9</div>
+        <div class="stat-delta dn"><i class="ti ti-alert-triangle" style="font-size:12px"></i> threshold: 8</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">Repeat visitors</div>
+        <div class="stat-val">34%</div>
+        <div class="stat-delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> vs 28% avg</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERAS -->
+  <div id="sec-cameras">
+    <div class="sec"><span class="sec-lbl">Live cameras</span><div class="sec-line"></div></div>
+    <div class="cam-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+
+      <!-- CAM-01 · Entrance — entry.png -->
+      <div class="cam-tile">
+        <div class="cam-video-bg" style="background-image:url('entry.png')"></div>
+        <div class="cam-scanlines"></div>
+        <div class="cam-top" style="z-index:3">
+          <span class="cam-name">CAM-01 · Entrance / FRS</span>
+          <span class="cam-live-badge"><div class="live-dot" style="width:4px;height:4px;background:#5DCAA5"></div>LIVE</span>
+        </div>
+      </div>
+
+      <!-- CAM-02 · Rack A-B — store.jpg -->
+      <div class="cam-tile">
+        <div class="cam-video-bg" style="background-image:url('store.jpg');animation-delay:-1.8s,0s"></div>
+        <div class="cam-scanlines"></div>
+        <div class="cam-top" style="z-index:3">
+          <span class="cam-name">CAM-02 · Rack A–B</span>
+          <span class="cam-live-badge"><div class="live-dot" style="width:4px;height:4px;background:#5DCAA5"></div>LIVE</span>
+        </div>
+      </div>
+
+      <!-- CAM-05 · Billing counter — checkout.jpg -->
+      <div class="cam-tile">
+        <div class="cam-video-bg" style="background-image:url('checkout.jpg');animation-delay:-3.2s,0s"></div>
+        <div class="cam-scanlines"></div>
+        <div class="cam-top" style="z-index:3">
+          <span class="cam-name">CAM-05 · Billing counter</span>
+          <span class="cam-live-badge"><div class="live-dot" style="width:4px;height:4px;background:#5DCAA5"></div>LIVE</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="cam-health">
+      <span class="cam-h-item"><div class="dot-on"></div>3 live</span>
+      <span class="cam-h-item" style="color:var(--text3)">Click tile to expand · FRS active on CAM-01</span>
+    </div>
+  </div>
+
+  <!-- FUNNEL + CHART -->
+  <div id="sec-funnel">
+    <div class="sec"><span class="sec-lbl">Conversion funnel</span><div class="sec-line"></div></div>
+    <div class="grid-65">
+      <div class="panel">
+        <div class="panel-title">Corridor → purchase · today vs 7d avg</div>
+        <div class="funnel-stage">
+          <div class="f-label">Corridor</div>
+          <div class="f-track"><div class="f-bar" style="width:100%;background:#444441"><span style="color:#f0f0ee">8,400</span></div></div>
+          <div class="f-pct nt">—</div>
+        </div>
+        <div class="f-drop">↓ 5.8% capture</div>
+        <div class="funnel-stage">
+          <div class="f-label">Entered</div>
+          <div class="f-track"><div class="f-bar" style="width:56%;background:#1D9E75"><span style="color:#E1F5EE">490</span></div></div>
+          <div class="f-pct" style="color:var(--teal-hi)">5.8%</div>
+        </div>
+        <div class="f-drop">↓ 4% bounce</div>
+        <div class="funnel-stage">
+          <div class="f-label">Floor</div>
+          <div class="f-track"><div class="f-bar" style="width:40%;background:#0F6E56"><span style="color:#9FE1CB">304</span></div></div>
+          <div class="f-pct" style="color:var(--teal-hi)">62%</div>
+        </div>
+        <div class="f-drop warn">↓ bottleneck — 24% reach fitting rm ⚠</div>
+        <div class="funnel-stage">
+          <div class="f-label">Fitting rm</div>
+          <div class="f-track"><div class="f-bar" style="width:20%;background:#BA7517"><span style="color:#fff">73</span></div></div>
+          <div class="f-pct dn">24%</div>
+        </div>
+        <div class="f-drop">↓ billing</div>
+        <div class="funnel-stage">
+          <div class="f-label">Billing</div>
+          <div class="f-track"><div class="f-bar" style="width:16%;background:#854F0B"><span style="color:#fff">65</span></div></div>
+          <div class="f-pct" style="color:var(--amber)">89%</div>
+        </div>
+        <div class="f-drop dn">↓ 9 abandoned queue</div>
+        <div class="funnel-stage">
+          <div class="f-label">Purchased</div>
+          <div class="f-track"><div class="f-bar" style="width:13%;background:#085041"><span style="color:#5DCAA5">56</span></div></div>
+          <div class="f-pct up">83%</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Hourly traffic + capture rate</div>
+        <div class="bar-chart">
+          <div class="bc" style="height:28%;background:#1D9E75;opacity:0.3"></div>
+          <div class="bc" style="height:36%;background:#1D9E75;opacity:0.4"></div>
+          <div class="bc" style="height:50%;background:#1D9E75;opacity:0.55"></div>
+          <div class="bc" style="height:46%;background:#1D9E75;opacity:0.55"></div>
+          <div class="bc" style="height:68%;background:#1D9E75;opacity:0.7"></div>
+          <div class="bc" style="height:84%;background:#1D9E75;opacity:0.85"></div>
+          <div class="bc peak" style="height:100%;background:#1D9E75"></div>
+          <div class="bc" style="height:78%;background:#1D9E75;opacity:0.8"></div>
+          <div class="bc" style="height:58%;background:#1D9E75;opacity:0.6"></div>
+          <div class="bc" style="height:36%;background:#1D9E75;opacity:0.4"></div>
+        </div>
+        <div class="chart-labels">
+          <span class="chart-lbl">10am</span><span class="chart-lbl">12</span><span class="chart-lbl">2pm</span><span class="chart-lbl">4pm</span><span class="chart-lbl" style="color:var(--teal-hi)">6▲</span><span class="chart-lbl">8pm</span>
+        </div>
+        <div style="margin-top:14px">
+          <div class="panel-title">Store type fingerprint</div>
+          <div style="padding:8px 10px;background:var(--bg3);border-radius:var(--r);border-left:2px solid var(--amber)">
+            <div style="font-size:10px;font-weight:600;color:var(--amber);font-family:var(--font-mono)">BROWSER STORE</div>
+            <div style="font-size:10px;color:var(--text2);margin-top:3px;line-height:1.5">People enter but don't reach the fitting room. Floor engagement problem — not closing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZONES + VM -->
+  <div id="sec-zones">
+    <div class="sec"><span class="sec-lbl">Zone performance · VM effectiveness</span><div class="sec-line"></div></div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Store floor plan — zone engagement · Ground floor</div>
+        <svg id="floorplan" viewBox="0 0 440 310" width="100%" style="display:block;font-family:'DM Mono',monospace">
+          <defs>
+            <pattern id="dead-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke-width="1" class="hatch-line"/>
+            </pattern>
+          </defs>
+          <style>
+            #floorplan .hatch-line { stroke: rgba(255,255,255,0.08); }
+            [data-theme="light"] #floorplan .hatch-line { stroke: rgba(0,0,0,0.1); }
+            #floorplan .store-border { fill: none; stroke-width: 1.5; }
+            #floorplan .wall { stroke-width: 0.5; }
+            #floorplan .zone-label { font-size: 9px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+            #floorplan .zone-pct { font-size: 8px; font-weight: 400; text-anchor: middle; dominant-baseline: middle; }
+            #floorplan .zone-badge { font-size: 7.5px; font-weight: 500; text-anchor: middle; dominant-baseline: middle; }
+            #floorplan .axis-label { font-size: 8px; fill: #555a68; text-anchor: middle; }
+            [data-theme="light"] #floorplan .axis-label { fill: #9ea3b0; }
+            #floorplan .cam-icon { font-size: 8px; text-anchor: middle; dominant-baseline: middle; fill: rgba(93,202,165,0.8); }
+          </style>
+
+          <!-- BACK WALL label -->
+          <text x="220" y="10" class="axis-label">← back wall →</text>
+          <!-- FRONT label -->
+          <text x="220" y="305" class="axis-label">← entrance / front →</text>
+
+          <!-- Store outer border -->
+          <rect x="14" y="16" width="412" height="272" rx="3" fill="none" stroke="#333" stroke-width="1.5" id="store-outer"/>
+
+          <!-- AISLE walkways (corridors between zones) -->
+          <!-- Horizontal aisle 1: y=106-112 -->
+          <rect x="14" y="106" width="412" height="7" fill="rgba(255,255,255,0.03)"/>
+          <!-- Horizontal aisle 2: y=194-200 -->
+          <rect x="14" y="194" width="412" height="7" fill="rgba(255,255,255,0.03)"/>
+          <!-- Vertical aisle: x=152-158 -->
+          <rect x="152" y="16" width="7" height="272" fill="rgba(255,255,255,0.03)"/>
+          <!-- Vertical aisle: x=290-296 -->
+          <rect x="290" y="16" width="7" height="272" fill="rgba(255,255,255,0.03)"/>
+
+          <!-- ═══ ROW 1 — BACK (y 16→106) ═══ -->
+
+          <!-- Fitting Rooms — back left -->
+          <rect x="14" y="16" width="138" height="90" rx="0" fill="rgba(127,119,221,0.12)" stroke="rgba(127,119,221,0.3)" stroke-width="0.5"/>
+          <text x="83" y="52" class="zone-label" fill="#7F77DD">Fitting Rooms</text>
+          <text x="83" y="65" class="zone-pct" fill="#534AB7">6 cabins</text>
+          <text x="83" y="78" class="zone-badge" fill="rgba(127,119,221,0.6)">● CAM-06</text>
+
+          <!-- Van Heusen — back centre-left -->
+          <rect x="159" y="16" width="131" height="90" rx="0" fill="rgba(29,158,117,0.08)" stroke="rgba(29,158,117,0.2)" stroke-width="0.5"/>
+          <text x="224" y="50" class="zone-label" fill="#5DCAA5">Van Heusen</text>
+          <text x="224" y="63" class="zone-pct" fill="#1D9E75">12% · Low</text>
+          <text x="224" y="76" class="zone-badge" fill="rgba(29,158,117,0.5)">Avg dwell 1m 20s</text>
+
+          <!-- Arrow — back centre-right -->
+          <rect x="297" y="16" width="129" height="90" rx="0" fill="rgba(186,117,23,0.06)" stroke="rgba(186,117,23,0.15)" stroke-width="0.5" stroke-dasharray="3 2"/>
+          <rect x="297" y="16" width="129" height="90" fill="url(#dead-hatch)"/>
+          <text x="361" y="47" class="zone-label" fill="#BA7517">Arrow</text>
+          <text x="361" y="60" class="zone-pct" fill="#854F0B">4% · Dead ⚠</text>
+          <text x="361" y="73" class="zone-badge" fill="rgba(186,117,23,0.6)">High margin — move up</text>
+
+          <!-- ═══ ROW 2 — MIDDLE (y 113→194) ═══ -->
+
+          <!-- Flying Machine — mid left -->
+          <rect x="14" y="113" width="138" height="81" rx="0" fill="rgba(29,158,117,0.18)" stroke="rgba(29,158,117,0.35)" stroke-width="0.5"/>
+          <text x="83" y="147" class="zone-label" fill="#5DCAA5">Flying Machine</text>
+          <text x="83" y="160" class="zone-pct" fill="#1D9E75">38% · Med</text>
+          <text x="83" y="173" class="zone-badge" fill="rgba(29,158,117,0.6)">Avg dwell 2m 10s</text>
+
+          <!-- Allen Solly — mid centre-left -->
+          <rect x="159" y="113" width="131" height="81" rx="0" fill="rgba(29,158,117,0.28)" stroke="rgba(29,158,117,0.5)" stroke-width="0.5"/>
+          <text x="224" y="147" class="zone-label" fill="#9FE1CB">Allen Solly</text>
+          <text x="224" y="160" class="zone-pct" fill="#5DCAA5">44% · Med</text>
+          <text x="224" y="173" class="zone-badge" fill="rgba(93,202,165,0.7)">Avg dwell 2m 48s</text>
+
+          <!-- Jack & Jones — mid right -->
+          <rect x="297" y="113" width="129" height="81" rx="0" fill="rgba(29,158,117,0.08)" stroke="rgba(29,158,117,0.2)" stroke-width="0.5"/>
+          <text x="361" y="147" class="zone-label" fill="#5DCAA5">Jack &amp; Jones</text>
+          <text x="361" y="160" class="zone-pct" fill="#1D9E75">18% · Low</text>
+          <text x="361" y="173" class="zone-badge" fill="rgba(29,158,117,0.5)">Avg dwell 1m 05s</text>
+
+          <!-- ═══ ROW 3 — FRONT (y 201→288) ═══ -->
+
+          <!-- Levi's — front left, largest zone, highest traffic -->
+          <rect x="14" y="201" width="138" height="87" rx="0" fill="rgba(15,110,86,0.85)" stroke="#085041" stroke-width="0.5"/>
+          <text x="83" y="232" class="zone-label" fill="#E1F5EE">Levi's</text>
+          <text x="83" y="246" class="zone-pct" fill="#9FE1CB">71% · High</text>
+          <text x="83" y="260" class="zone-badge" fill="rgba(159,225,203,0.8)">Avg dwell 3m 45s</text>
+          <text x="83" y="273" class="cam-icon">● CAM-02</text>
+
+          <!-- US Polo Assn — front centre-left -->
+          <rect x="159" y="201" width="131" height="87" rx="0" fill="rgba(29,158,117,0.65)" stroke="#0F6E56" stroke-width="0.5"/>
+          <text x="224" y="232" class="zone-label" fill="#E1F5EE">US Polo Assn.</text>
+          <text x="224" y="246" class="zone-pct" fill="#9FE1CB">58% · High</text>
+          <text x="224" y="260" class="zone-badge" fill="rgba(159,225,203,0.8)">Avg dwell 2m 55s</text>
+
+          <!-- Wrangler — front right-top, dead -->
+          <rect x="297" y="201" width="77" height="40" rx="0" fill="rgba(186,117,23,0.06)" stroke="rgba(186,117,23,0.15)" stroke-width="0.5" stroke-dasharray="3 2"/>
+          <rect x="297" y="201" width="77" height="40" fill="url(#dead-hatch)"/>
+          <text x="335" y="216" class="zone-label" fill="#BA7517">Wrangler</text>
+          <text x="335" y="229" class="zone-pct" fill="#854F0B">3% · Dead ⚠</text>
+
+          <!-- Peter England — front right-bottom, dead -->
+          <rect x="297" y="241" width="77" height="47" rx="0" fill="rgba(186,117,23,0.06)" stroke="rgba(186,117,23,0.15)" stroke-width="0.5" stroke-dasharray="3 2"/>
+          <rect x="297" y="241" width="77" height="47" fill="url(#dead-hatch)"/>
+          <text x="335" y="257" class="zone-label" fill="#BA7517">Peter England</text>
+          <text x="335" y="270" class="zone-pct" fill="#854F0B">2% · Dead ⚠</text>
+
+          <!-- Billing counter — front far right -->
+          <rect x="374" y="201" width="52" height="87" rx="0" fill="rgba(186,117,23,0.15)" stroke="rgba(186,117,23,0.4)" stroke-width="0.5"/>
+          <text x="400" y="232" class="zone-label" fill="#BA7517">Billing</text>
+          <text x="400" y="246" class="zone-pct" fill="#854F0B">Counter</text>
+          <text x="400" y="260" class="cam-icon" fill="rgba(226,75,74,0.8)">● CAM-05</text>
+          <text x="400" y="273" class="zone-pct" fill="#A32D2D">Queue: 9</text>
+
+          <!-- ENTRANCE arrow + label -->
+          <rect x="120" y="283" width="160" height="4" rx="2" fill="rgba(29,158,117,0.4)"/>
+          <text x="200" y="295" class="axis-label" style="fill:#1D9E75;font-weight:500">▲ ENTRANCE</text>
+
+          <!-- Camera positions indicators -->
+          <circle cx="83" cy="22" r="3" fill="rgba(93,202,165,0.6)" stroke="rgba(93,202,165,0.3)" stroke-width="0.5"/>
+          <circle cx="200" cy="22" r="3" fill="rgba(93,202,165,0.4)" stroke="rgba(93,202,165,0.2)" stroke-width="0.5"/>
+          <circle cx="224" cy="119" r="3" fill="rgba(93,202,165,0.4)" stroke="rgba(93,202,165,0.2)" stroke-width="0.5"/>
+        </svg>
+        <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
+          <span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);display:flex;align-items:center;gap:3px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#0F6E56"></span>High (&gt;50%)</span>
+          <span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);display:flex;align-items:center;gap:3px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#1D9E75"></span>Medium (20–50%)</span>
+          <span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);display:flex;align-items:center;gap:3px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(29,158,117,0.2)"></span>Low (&lt;20%)</span>
+          <span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);display:flex;align-items:center;gap:3px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--bg3);border:0.5px dashed var(--border2)"></span>Dead (&lt;5%)</span>
+          <span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);display:flex;align-items:center;gap:3px"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:rgba(93,202,165,0.7)"></span>Camera</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="panel">
+          <div class="panel-title">VM change impact — window display · 14 May</div>
+          <div class="campaign-metric">
+            <div class="cmp-box"><div class="cmp-lbl">Before</div><div class="cmp-val">4.2%</div><div style="font-size:9px;color:var(--text3)">capture</div></div>
+            <div class="cmp-arrow">+1.9pp →</div>
+            <div class="cmp-box"><div class="cmp-lbl">After</div><div class="cmp-val" style="color:var(--teal-hi)">6.1%</div><div style="font-size:9px;color:var(--teal-hi)">↑ improved</div></div>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="panel-title">Zone vs sales rank — mismatches</div>
+          <div style="display:flex;gap:8px">
+            <div style="flex:1">
+              <div style="font-size:9px;color:var(--text3);margin-bottom:5px;text-align:center;font-family:var(--font-mono)">Engagement</div>
+              <div style="display:flex;flex-direction:column;gap:3px;font-size:10px">
+                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#1 Levi's</div>
+                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#2 US Polo Assn.</div>
+                <div style="padding:3px 7px;background:var(--red-lo);border-radius:3px;color:var(--red)">#9 Arrow</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:space-around;padding:16px 0 0;font-size:11px;font-family:var(--font-mono)">
+              <span style="color:var(--teal-hi)">→</span>
+              <span style="color:var(--teal-hi)">→</span>
+              <span style="color:var(--red)">↑↑⚠</span>
+            </div>
+            <div style="flex:1">
+              <div style="font-size:9px;color:var(--text3);margin-bottom:5px;text-align:center;font-family:var(--font-mono)">Sales rank</div>
+              <div style="display:flex;flex-direction:column;gap:3px;font-size:10px">
+                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#1 Levi's</div>
+                <div style="padding:3px 7px;background:var(--teal-lo);border-radius:3px;color:var(--teal-hi)">#2 US Polo Assn.</div>
+                <div style="padding:3px 7px;background:rgba(100,153,34,0.15);border-radius:3px;color:#639922">#1 Arrow</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-size:10px;color:var(--text3);line-height:1.5;padding:6px 8px;background:var(--bg3);border-radius:var(--r)">Arrow is back-wall dead zone (4% engagement) but ranks #1 in sales. Move to front aisle — estimated 30%+ revenue uplift.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGN -->
+  <div id="sec-campaigns">
+    <div class="sec"><span class="sec-lbl">Campaign effectiveness · A/B testing</span><div class="sec-line"></div></div>
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-title">Diwali campaign · Before vs during</div>
+        <div class="campaign-metric" style="margin-bottom:6px">
+          <div class="cmp-box"><div class="cmp-lbl">Before</div><div class="cmp-val">6,800</div><div style="font-size:9px;color:var(--text3)">corridor/day</div></div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-box"><div class="cmp-lbl">During</div><div class="cmp-val" style="color:var(--teal-hi)">8,360</div><div style="font-size:9px;color:var(--teal-hi)">+23%</div></div>
+        </div>
+        <div class="campaign-metric">
+          <div class="cmp-box"><div class="cmp-lbl">Before</div><div class="cmp-val">5.1%</div><div style="font-size:9px;color:var(--text3)">capture</div></div>
+          <div class="cmp-arrow" style="color:var(--amber)">→</div>
+          <div class="cmp-box"><div class="cmp-lbl">During</div><div class="cmp-val" style="color:var(--amber)">5.5%</div><div style="font-size:9px;color:var(--amber)">+8% only</div></div>
+        </div>
+        <div class="campaign-insight">Traffic up 23%, entries only +8%. Campaign worked — storefront didn't. Fix window display.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Active A/B tests</div>
+        <div class="ab-card">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+            <div class="ab-name">Window display — ethnic vs minimal</div>
+            <span class="confidence-pill conf-collecting">Collecting</span>
+          </div>
+          <div class="ab-meta">12 stores · Day 9 of 21</div>
+          <div class="ab-cols">
+            <div class="ab-box"><div class="ab-box-label">Control</div><div class="ab-box-val">4.9%</div></div>
+            <div class="ab-delta">+1.3pp</div>
+            <div class="ab-box"><div class="ab-box-label">Treatment</div><div class="ab-box-val" style="color:var(--teal-hi)">6.2%</div></div>
+          </div>
+        </div>
+        <div class="ab-card">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+            <div class="ab-name">Staff schedule model</div>
+            <span class="confidence-pill conf-sig">Significant</span>
+          </div>
+          <div class="ab-meta">8 stores · Day 18 of 21</div>
+          <div class="ab-cols">
+            <div class="ab-box"><div class="ab-box-label">Control</div><div class="ab-box-val">21%</div></div>
+            <div class="ab-delta">+4pp</div>
+            <div class="ab-box"><div class="ab-box-label">Treatment</div><div class="ab-box-val" style="color:var(--teal-hi)">25%</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Post-campaign loyalty</div>
+        <div style="text-align:center;padding:10px 0">
+          <div style="font-size:42px;font-weight:700;color:var(--teal-hi);letter-spacing:-2px">34%</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px">of new campaign visitors returned in 30 days</div>
+        </div>
+        <div style="height:0.5px;background:var(--border);margin:10px 0"></div>
+        <div style="font-size:10px;color:var(--text2);line-height:1.6">Campaign drove genuine loyalty — not just trial. 1 in 3 first-time visitors from the campaign became repeat visitors.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISITORS + DEMOGRAPHICS -->
+  <div id="sec-visitors">
+    <div class="sec"><span class="sec-lbl">Repeat visitors · Demographic intelligence</span><div class="sec-line"></div></div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Visit frequency distribution</div>
+        <div class="freq-row">
+          <div class="freq-label">First-time</div>
+          <div class="freq-track"><div class="freq-fill" style="width:48%;background:#444441"></div></div>
+          <div class="freq-val">48%</div>
+        </div>
+        <div class="freq-row">
+          <div class="freq-label">Occasional</div>
+          <div class="freq-track"><div class="freq-fill" style="width:30%;background:#5DCAA5"></div></div>
+          <div class="freq-val">30%</div>
+        </div>
+        <div class="freq-row">
+          <div class="freq-label">Regular</div>
+          <div class="freq-track"><div class="freq-fill" style="width:14%;background:#1D9E75"></div></div>
+          <div class="freq-val">14%</div>
+        </div>
+        <div class="freq-row" style="margin-bottom:12px">
+          <div class="freq-label">Loyal</div>
+          <div class="freq-track"><div class="freq-fill" style="width:8%;background:#0F6E56"></div></div>
+          <div class="freq-val">8%</div>
+        </div>
+        <div class="lapsed-card">
+          <div>
+            <div class="lapsed-label">Lapsed visitors this week</div>
+            <div style="font-size:10px;color:var(--text3);font-family:var(--font-mono)">Absent 60d+ · were regular visitors</div>
+          </div>
+          <div class="lapsed-val">+18%</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Demographic mix of visitors</div>
+        <div class="demo-bar">
+          <div class="demo-seg" style="width:32%;background:#0F6E56;color:#9FE1CB">F 25–34</div>
+          <div class="demo-seg" style="width:24%;background:#1D9E75;color:#E1F5EE">F 18–24</div>
+          <div class="demo-seg" style="width:18%;background:#444441;color:#f0f0ee">M 25–34</div>
+          <div class="demo-seg" style="width:14%;background:#2C2C2A;color:#888780">F 35+</div>
+          <div class="demo-seg" style="width:12%;background:#181c23;color:#555a68">M+</div>
+        </div>
+        <div class="panel-title" style="margin-top:12px">ATV by demographic</div>
+        <div class="atv-row">
+          <div class="atv-lbl">F 35–44</div>
+          <div class="atv-track"><div class="atv-fill" style="width:88%;background:#0F6E56"></div></div>
+          <div class="atv-val">₹5,200</div>
+        </div>
+        <div class="atv-row">
+          <div class="atv-lbl">F 25–34</div>
+          <div class="atv-track"><div class="atv-fill" style="width:70%;background:#1D9E75"></div></div>
+          <div class="atv-val">₹4,100</div>
+        </div>
+        <div class="atv-row">
+          <div class="atv-lbl">M 25–34</div>
+          <div class="atv-track"><div class="atv-fill" style="width:52%;background:#5DCAA5"></div></div>
+          <div class="atv-val">₹3,200</div>
+        </div>
+        <div class="atv-row">
+          <div class="atv-lbl">F 18–24</div>
+          <div class="atv-track"><div class="atv-fill" style="width:36%;background:#444441"></div></div>
+          <div class="atv-val">₹2,400</div>
+        </div>
+        <div style="margin-top:10px;padding:6px 10px;background:var(--teal-lo);border-radius:var(--r);font-size:10px;color:var(--teal-hi);line-height:1.5">F 35–44 has highest ATV but is only 14% of visitors. Prioritise staff engagement for this segment.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+function toggleTheme(){
+  const html=document.documentElement;
+  const icon=document.getElementById('theme-icon');
+  if(html.getAttribute('data-theme')==='dark'){
+    html.setAttribute('data-theme','light');
+    icon.className='ti ti-moon';
+  } else {
+    html.setAttribute('data-theme','dark');
+    icon.className='ti ti-sun';
+  }
+}
+function selectDate(el){
+  document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// Sidebar navigation
+(function(){
+  const main=document.querySelector('.main');
+  const btns=document.querySelectorAll('.sb-btn[data-section]');
+
+  btns.forEach(btn=>{
+    btn.addEventListener('click',function(){
+      const id=this.getAttribute('data-section');
+      const target=document.getElementById(id);
+      if(target){
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+        // Set active immediately on click
+        document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active','section-active'));
+        this.classList.add('active');
+      }
+    });
+  });
+
+  // Update active sidebar button on scroll
+  const sections=[
+    {id:'sec-kpis',btn:0},
+    {id:'sec-funnel',btn:1},
+    {id:'sec-zones',btn:2},
+    {id:'sec-campaigns',btn:3},
+    {id:'sec-visitors',btn:4},
+    {id:'sec-cameras',btn:5},
+  ];
+  main.addEventListener('scroll',function(){
+    const scrollTop=main.scrollTop+80;
+    let current=0;
+    sections.forEach((s,i)=>{
+      const el=document.getElementById(s.id);
+      if(el&&el.offsetTop<=scrollTop) current=i;
+    });
+    const allBtns=document.querySelectorAll('.sb-btn[data-section]');
+    allBtns.forEach(b=>b.classList.remove('active'));
+    // Map section index to the correct sidebar button
+    const sectionToBtn=[0,1,2,3,4,5];
+    if(allBtns[sectionToBtn[current]]) allBtns[sectionToBtn[current]].classList.add('active');
+  });
+})();
+</script>
+</body>
+</html>
